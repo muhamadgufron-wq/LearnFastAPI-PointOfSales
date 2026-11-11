@@ -23,3 +23,13 @@ class CategoryListResponse(SQLModel):
 class CategoryResponse(SQLModel):
     message: str = "Berhasil mengambil data category"
     data: CategoryRead
+
+
+class CategoryResource(SQLModel):
+    id: int
+    label: str
+
+
+class CategoryResourceResponse(SQLModel):
+    message: str = "Berhasil mengambil resource category"
+    data: list[CategoryResource]

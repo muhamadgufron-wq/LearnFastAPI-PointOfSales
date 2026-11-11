@@ -4,7 +4,15 @@ from sqlmodel import Session, select
 from app.core.database import get_session
 from app.dependencies import get_current_user, require_roles
 from app.models.category import Category
-from app.schemas.category import CategoryCreate, CategoryRead, CategoryListResponse, CategoryResponse, CategoryUpdate
+from app.schemas.category import (
+    CategoryCreate,
+    CategoryRead,
+    CategoryListResponse,
+    CategoryResponse,
+    CategoryUpdate,
+    CategoryResource,
+    CategoryResourceResponse,
+)
 
 
 router = APIRouter(
@@ -29,6 +37,23 @@ def read_categories(session: Session = Depends(get_session)):
         "message": "Berhasil mengambil data kategori",
         "data": category,
     }
+
+
+@router.get(
+    "/resource",
+    response_model=CategoryResourceResponse,
+    summary="Ambil resource kategori (id dan label untuk dropdown FE)",
+)
+def read_category_resources(session: Session = Depends(get_session)):
+    categories = session.exec(select(Category)).all()
+    resources = [
+        CategoryResource(id=cat.id, label=cat.name) for cat in categories
+    ]
+    return {
+        "message": "Berhasil mengambil resource kategori",
+        "data": resources,
+    }
+
 
 @router.get("/{category_id}", response_model=CategoryResponse, summary="Ambil kategori berdasarkan ID")
 def read_category(category_id: int, session: Session = Depends(get_session)):
