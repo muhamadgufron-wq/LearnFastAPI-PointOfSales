@@ -43,6 +43,7 @@ origins = [
     "http://127.0.0.1:3000",
     "http://localhost:8000",
     "http://127.0.0.1:8000",
+    "http://70.153.138.143:3000", # IP server
 ]
 
 app.add_middleware(
