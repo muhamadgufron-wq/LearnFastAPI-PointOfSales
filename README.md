@@ -222,3 +222,5 @@ docker compose logs -f app
 docker compose down
 ```
 > *(Seluruh data transaksi dan produk tetap aman tersimpan di storage lokal berkat volume `postgres_data`)*
+>
+> [![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/muhamadgufron-wq/learnfastapi-pointofsales?utm_source=readme&utm_medium=badge)
