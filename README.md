@@ -224,3 +224,5 @@ docker compose down
 > *(Seluruh data transaksi dan produk tetap aman tersimpan di storage lokal berkat volume `postgres_data`)*
 >
 > [![Architecture diagram](https://gitdiagram.com/diagram-badge.svg)](https://gitdiagram.com/muhamadgufron-wq/learnfastapi-pointofsales?utm_source=readme&utm_medium=badge)
+>
+> [![Architecture diagram of muhamadgufron-wq/learnfastapi-pointofsales](https://gitdiagram.com/muhamadgufron-wq/learnfastapi-pointofsales/diagram.png)](https://gitdiagram.com/muhamadgufron-wq/learnfastapi-pointofsales?utm_source=readme&utm_medium=picture)
